@@ -1,0 +1,153 @@
+{
+  "design_system": {
+    "name": "Onyx Protocol",
+    "description": "A precision-focused, stealth-mode design system for high-performance developer tools. Prioritizes data density, clarity, and speed over decoration.",
+    "identity": {
+      "archetype": "The Performance Pro",
+      "keywords": ["Tactical", "Minimalist", "High-Contrast", "Terminal-Inspired"],
+      "anti_patterns": [
+        "Purple/Teal gradients",
+        "Rounded 'friendly' buttons (use sharp/semi-sharp)",
+        "Drop shadows (use borders)",
+        "Center-aligned text (use left-aligned)",
+        "Generic 'AI' sparkles"
+      ]
+    },
+    "typography": {
+      "font_family": {
+        "headings": "Manrope, sans-serif",
+        "body": "Inter, sans-serif",
+        "code": "JetBrains Mono, monospace"
+      },
+      "scale": {
+        "h1": "text-3xl font-bold tracking-tight",
+        "h2": "text-2xl font-semibold tracking-tight",
+        "h3": "text-xl font-medium",
+        "body": "text-sm leading-relaxed",
+        "small": "text-xs text-muted-foreground",
+        "code": "text-xs font-mono bg-muted/50 px-1 py-0.5 rounded"
+      }
+    },
+    "colors": {
+      "theme": "dark",
+      "palette": {
+        "background": "#09090B",
+        "foreground": "#FAFAFA",
+        "card": "#18181B",
+        "card_foreground": "#FAFAFA",
+        "popover": "#09090B",
+        "popover_foreground": "#FAFAFA",
+        "primary": "#FAFAFA",
+        "primary_foreground": "#18181B",
+        "secondary": "#27272A",
+        "secondary_foreground": "#FAFAFA",
+        "muted": "#27272A",
+        "muted_foreground": "#A1A1AA",
+        "accent": "#27272A",
+        "accent_foreground": "#FAFAFA",
+        "destructive": "#7F1D1D",
+        "destructive_foreground": "#FAFAFA",
+        "border": "#27272A",
+        "input": "#27272A",
+        "ring": "#D4D4D8"
+      },
+      "special_accents": {
+        "active_state": "#3B82F6",
+        "success": "#10B981",
+        "warning": "#F59E0B",
+        "error": "#EF4444"
+      }
+    },
+    "layout": {
+      "spacing_scale": "Generous (p-6, p-8) for containers, Tight (gap-2, gap-4) for data",
+      "radius": "rounded-md (6px)",
+      "grid_system": "Bento Grid (Mode B: High Density)",
+      "containers": {
+        "main_wrapper": "flex h-screen w-full overflow-hidden bg-background text-foreground",
+        "sidebar": "w-[280px] border-r border-border bg-muted/10 hidden md:flex flex-col",
+        "chat_area": "flex-1 flex flex-col relative min-w-0",
+        "content_width": "max-w-3xl mx-auto w-full"
+      }
+    },
+    "components": {
+      "buttons": {
+        "default": "h-9 px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+        "ghost": "hover:bg-accent hover:text-accent-foreground",
+        "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground"
+      },
+      "inputs": {
+        "default": "flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+      },
+      "cards": {
+        "style": "rounded-xl border bg-card text-card-foreground shadow-sm"
+      },
+      "chat_bubbles": {
+        "style": "Linear (No Bubbles)",
+        "user_message": "flex gap-4 p-4 hover:bg-muted/50 transition-colors",
+        "ai_message": "flex gap-4 p-4 bg-transparent",
+        "avatar": "h-8 w-8 rounded-sm ring-1 ring-border"
+      }
+    },
+    "assets": {
+      "icons": {
+        "library": "lucide-react",
+        "style": "Stroke width 1.5px (Thin/Elegant)",
+        "mapping": {
+          "model_gpt": "Sparkles",
+          "model_claude": "Brain",
+          "model_llama": "Flame",
+          "model_mistral": "Wind",
+          "settings": "Settings2",
+          "history": "History",
+          "new_chat": "Plus",
+          "send": "ArrowUp",
+          "attach": "Paperclip",
+          "search": "Search"
+        }
+      },
+      "images": {
+        "openai_logo": "https://images.pexels.com/photos/15863044/pexels-photo-15863044.jpeg",
+        "placeholder_avatar": "https://github.com/shadcn.png"
+      }
+    },
+    "feature_specifics": {
+      "chat_interface": {
+        "model_selector": {
+          "location": "Top Left / Header",
+          "style": "Dropdown menu with model icons and descriptions. Minimalist trigger button."
+        },
+        "input_area": {
+          "location": "Bottom Fixed",
+          "style": "Floating glass panel. Textarea auto-resizes. Send button inside the input container (right aligned)."
+        },
+        "streaming": {
+          "animation": "Cursor blink effect + subtle fade-in for new tokens."
+        }
+      }
+    },
+    "instructions_to_main_agent": [
+      "Use 'lucide-react' for all icons.",
+      "Implement the 'Linear' chat style: No heavy bubbles. Use avatars and spacing to separate messages.",
+      "Ensure the Sidebar is collapsible on mobile (Sheet component).",
+      "Use 'sonner' for all toast notifications.",
+      "For the Model Selector, use a 'Combobox' or 'DropdownMenu' component from Shadcn.",
+      "Markdown rendering: Use 'react-markdown' with 'remark-gfm'. Style it with 'prose prose-invert prose-sm'.",
+      "Syntax Highlighting: Use 'react-syntax-highlighter' with a dark theme (e.g., 'vscDarkPlus').",
+      "DO NOT use gradients for backgrounds. Keep it flat and matte.",
+      "Ensure all interactive elements have 'data-testid' attributes."
+    ],
+    "universal_guidelines": [
+      "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+      "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+      "Create depth through layered design elements with z-index hierarchy",
+      "Use glass-morphism effects with backdrop filters (12-24px blur)",
+      "You MUST NOT apply universal transition. Eg: 'transition: all'. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+      "You MUST NOT center align the app container, ie do not add '.App { text-align: center; }' in the css file. This disrupts the human natural reading flow of text",
+      "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+      "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮 etc for icons.",
+      "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+      "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+      "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary."
+    ]
+  }
+}
