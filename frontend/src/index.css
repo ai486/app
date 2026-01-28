@@ -32,15 +32,9 @@
         --warning: 38 92% 50%;
         --error: 0 84% 60%;
     }
-}
 
-@layer base {
     * {
         @apply border-border;
-    }
-    
-    html {
-        @apply dark;
     }
     
     body {
